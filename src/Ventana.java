@@ -29,9 +29,10 @@ public class Ventana {
                 String origen = cboOrigen.getSelectedItem().toString();
                 String destino = cboDestino.getSelectedItem().toString();
                 String destinatario = txtDestinatario.getText();
-                Paquete p = new Paquete(num, peso, origen, destino, destinatario);
-                if (agenciaNorte.agregar(p)==true)
-                    JOptionPane.showMessageDialog(null,"Paquete registado correctamente");
+                Paquete p = new Paquete(origen, destino, destinatario, peso, num);
+                if (agenciaNorte.agregar(p)==true) {
+                    JOptionPane.showMessageDialog(null, "Paquete registado correctamente");
+                }
                 else
                     JOptionPane.showMessageDialog(null, "Revise el numero de track");
             }
@@ -50,7 +51,7 @@ public class Ventana {
                 }
                 else {
                     txtListar.setText("");
-                    JOptionPane.showMessageDialog(null, "No existe el numerp de trck");
+                    JOptionPane.showMessageDialog(null, "No existe el numero de track");
                 }
             }
         });
